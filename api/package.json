@@ -1,0 +1,35 @@
+{
+  "name": "note-app-api",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "bun run index.ts",
+    "dev": "bun --watch index.ts",
+    "test": "bun test",
+    "dev:bg": "pm2 start 'bun run dev' --name my-api",
+    "dev:log": "nohup bun run dev > bun.log 2>&1 &",
+    "dev:status": "pm2 show  my-api",
+    "dev:stop": "pm2 stop my-api",
+    "dev:restart": "pm2 restart my-api"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7",
+    "typeorm": "^0.3.26"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.8.3"
+  }
+}
