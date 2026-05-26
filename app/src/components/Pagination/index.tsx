@@ -32,7 +32,7 @@ const Pagination = ({
       <button
         className='pagination__nav'
         onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === 1}
+        disabled={currentPage === totalPages}
       >
         次へ
         <ChevronRight className='pagination__nav-icon' />

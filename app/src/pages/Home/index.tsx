@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { useSearchParams, type URLSearchParamsInit } from 'react-router-dom'
+import { useCallback, useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import NoteCard from '../../components/NoteCard/index'
 import Pagination from '../../components/Pagination/index'
 import Spinner from '../../components/Spinner'
@@ -23,7 +23,7 @@ const Home = () => {
   const keyword = searchParams.get('search') || ''
   const [inputValue, setInputValue] = useState(keyword)
 
-  const fetchNotes = async () => {
+  const fetchNotes = useCallback(async () => {
     setLoading(true)
 
     try {
@@ -36,7 +36,11 @@ const Home = () => {
     } finally {
       setLoading(false)
     }
-  }
+  }, [currentPage, keyword, showNotification])
+
+  useEffect(() => {
+    fetchNotes()
+  }, [fetchNotes])
 
   const deleteNote = async (id: number) => {
     if (window.confirm('このメモを削除してもよろしいでしょうか？')) {
@@ -54,19 +58,18 @@ const Home = () => {
     }
   }
 
-  useEffect(() => {
-    fetchNotes()
-  }, [currentPage, keyword])
-
   const moveToPage = (page: number) => {
-    setSearchParams({ page: page.toString() })
+    setSearchParams({
+      page: page.toString(),
+      ...(keyword && { search: keyword }),
+    })
   }
 
   const handleSearch = () => {
-    setSearchParams({
-      search: inputValue.trim(),
-      page: 1,
-    })
+    const trimmed = inputValue.trim()
+    const params: { page: string; search?: string } = { page: '1' }
+    if (trimmed) params.search = trimmed
+    setSearchParams(params)
   }
 
   const getContents = () => {

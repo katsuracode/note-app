@@ -1,5 +1,5 @@
 export type SearchQuery = {
-  search: string
+  search?: string
   page: string
   limit?: string
 }

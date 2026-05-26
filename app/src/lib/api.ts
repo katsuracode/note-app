@@ -31,6 +31,12 @@ const notesAPI = {
   },
 
   async getAll(params: SearchQuery): Promise<NotesResponse> {
+    const searchParams = new URLSearchParams()
+    if (params.search) searchParams.append('search', params.search)
+
+    searchParams.append('page', params.page.toString())
+    if (params.limit) searchParams.append('limit', params.limit.toString())
+
     let url = '/notes'
 
     if (params && Object.keys(params).length > 0) {
@@ -56,7 +62,7 @@ const notesAPI = {
     return result.json()
   },
 
-  async update(id: number, data: Omit<Note, 'createdAt' | 'updateAt'>) {
+  async update(id: number, data: Omit<Note, 'createdAt' | 'updatedAt'>) {
     const result = await apiFetch(`/notes/${id}`, {
       method: 'PUT',
       body: JSON.stringify(data),

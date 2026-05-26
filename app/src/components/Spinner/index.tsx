@@ -1,11 +1,15 @@
-import './index.css';
+import './index.css'
 
-function Spinner() {
-  return (
-    <div className="spinner spinner--medium">
-      <div className="spinner__circle"></div>
-    </div>
-  );
+type SpinnerProps = {
+  size?: 'small' | 'medium' | 'large'
 }
 
-export default Spinner;
+function Spinner({ size = 'medium' }: SpinnerProps) {
+  return (
+    <div className={`spinner spinner--${size}`}>
+      <div className='spinner__circle'></div>
+    </div>
+  )
+}
+
+export default Spinner

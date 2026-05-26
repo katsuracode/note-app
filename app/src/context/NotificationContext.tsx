@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react'
-import { createContext, useContext } from 'react'
-import type { Notification } from '../types/notification'
+import { createContext, useContext, useEffect, useState } from 'react'
+import type { Notification, NotificationVariant } from '../types/notification'
 
 type NotificationContextType = {
-  notification: Notification
-  showNotification: (variant: string, message: string) => void
+  notification: Notification | null
+  showNotification: (variant: NotificationVariant, message: string) => void
 }
 
 const NotificationContext = createContext<NotificationContextType | null>(null)
@@ -21,7 +20,7 @@ const useNotification = () => {
 const NotificationProvider = ({ children }: React.PropsWithChildren) => {
   const [notification, setNotification] = useState<Notification | null>(null)
 
-  const showNotification = (variant: string, message: string) => {
+  const showNotification = (variant: NotificationVariant, message: string) => {
     setNotification({ variant, message })
   }
 
@@ -44,4 +43,4 @@ const NotificationProvider = ({ children }: React.PropsWithChildren) => {
   )
 }
 
-export { useNotification, NotificationProvider }
+export { NotificationProvider, useNotification }

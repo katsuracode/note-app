@@ -1,4 +1,6 @@
+export type NotificationVariant = 'success' | 'error' | 'info' | 'warning'
+
 export type Notification = {
-  variant: string
+  variant: NotificationVariant
   message: string
 }
